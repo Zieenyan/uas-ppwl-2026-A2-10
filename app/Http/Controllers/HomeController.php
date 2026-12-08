@@ -19,7 +19,8 @@ class HomeController extends Controller
             ->when($request->transmisi, fn ($q, $t) => $q->where('transmission', $t))
             ->orderByRaw("CASE WHEN status = 'tersedia' THEN 0 ELSE 1 END")
             ->latest()
-            ->paginate(9);
+            ->paginate(6)
+            ->withQueryString();
 
         $brands = Brand::orderBy('name')->get();
 
@@ -43,7 +44,7 @@ class HomeController extends Controller
         $photos = CarPhoto::with('car.brand')
             ->when($request->merek, fn ($q, $slug) => $q->whereHas('car.brand', fn ($b) => $b->where('slug', $slug)))
             ->latest()
-            ->paginate(12)
+            ->paginate(10)
             ->withQueryString();
 
         $brands = Brand::orderBy('name')->get();

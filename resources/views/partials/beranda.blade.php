@@ -1,0 +1,1 @@
+<p>Halaman tersebut khusus admin.
