@@ -27,7 +27,8 @@ class BrandController extends Controller
         $data = $request->validate(['name' => 'required|string|max:50|unique:brands,name']);
         Brand::create($data);
 
-        return redirect()->route('admin.brands.index');
+        return redirect()->route('admin.brands.index')
+        ->with('success', 'Data mobil berhasil diperbarui.');
     }
 
     public function edit(Brand $brand)
@@ -42,7 +43,8 @@ class BrandController extends Controller
         ]);
         $brand->update($data);
 
-        return redirect()->route('admin.brands.index');
+        return redirect()->route('admin.brands.index')
+        ->with('success', 'Data mobil berhasil diperbarui.');
     }
 
     public function destroy(Brand $brand)
