@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 class Car extends Model
 {
     public const TRANSMISI = ['Manual', 'Otomatis'];
-    public const BAHAN_BAKAR = ['Bensin', 'Diesel', 'Hybrid', 'Listrik'];
+    public const BAHAN_BAKAR = ['Bensin', 'Diesel', 'Hybrid', 'Listrik']; 
     public const STATUS = ['tersedia', 'dipesan', 'terjual'];
 
     protected $fillable = [

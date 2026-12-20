@@ -1,0 +1,9 @@
+[33md87d755[m jawaban uas
+ app/Http/Controllers/Admin/DashboardController.php |   1 [32m+[m
+ app/Http/Controllers/BerandaController.php         |  13 [32m+[m
+ app/Http/Controllers/HomeController.php            |   5 [32m+[m[31m-[m
+ composer.lock                                      | 849 [32m++++++++++[m[31m-----------[m
+ resources/views/admin/dashboard.blade.php          |   1 [32m+[m
+ resources/views/partials/beranda.blade.php         |   1 [32m+[m
+ routes/web.php                                     |   8 [32m+[m[31m-[m
+ 7 files changed, 427 insertions(+), 451 deletions(-)

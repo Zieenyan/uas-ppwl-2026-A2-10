@@ -16,6 +16,7 @@ class IsAdmin
             return $next($request);
         }
 
-        return redirect()->route('home')->with('error', 'Halaman tersebut khusus admin.');
+        // return redirect()->route('home')->with('error', 'Halaman tersebut khusus admin.');
+        return redirect()->route('partials.beranda');
     }
 }

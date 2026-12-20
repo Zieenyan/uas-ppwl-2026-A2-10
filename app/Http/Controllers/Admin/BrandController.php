@@ -28,7 +28,7 @@ class BrandController extends Controller
         Brand::create($data);
 
         return redirect()->route('admin.brands.index')
-        ->with('success', 'Data mobil berhasil diperbarui.');
+        ->with('success', 'Merek berhasil ditambahkan.');
     }
 
     public function edit(Brand $brand)
@@ -44,7 +44,7 @@ class BrandController extends Controller
         $brand->update($data);
 
         return redirect()->route('admin.brands.index')
-        ->with('success', 'Data mobil berhasil diperbarui.');
+        ->with('success', 'Merek berhasil diperbarui.');
     }
 
     public function destroy(Brand $brand)

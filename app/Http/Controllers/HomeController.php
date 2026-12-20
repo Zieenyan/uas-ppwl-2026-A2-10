@@ -17,10 +17,11 @@ class HomeController extends Controller
             ->cari($request->q)
             ->when($request->merek, fn ($q, $slug) => $q->whereHas('brand', fn ($b) => $b->where('slug', $slug)))
             ->when($request->transmisi, fn ($q, $t) => $q->where('transmission', $t))
+            ->when($request->bahan_bakar, fn ($q, $f) => $q->where('fuel', $f))
             ->orderByRaw("CASE WHEN status = 'tersedia' THEN 0 ELSE 1 END")
             ->latest()
-            ->paginate(6)
-            ->withQueryString();
+            ->paginate(6) 
+            ->withQueryString(); 
 
         $brands = Brand::orderBy('name')->get();
 
@@ -44,8 +45,8 @@ class HomeController extends Controller
         $photos = CarPhoto::with('car.brand')
             ->when($request->merek, fn ($q, $slug) => $q->whereHas('car.brand', fn ($b) => $b->where('slug', $slug)))
             ->latest()
-            ->paginate(10)
-            ->withQueryString();
+            ->paginate(12) 
+            ->withQueryString(); 
 
         $brands = Brand::orderBy('name')->get();
 
